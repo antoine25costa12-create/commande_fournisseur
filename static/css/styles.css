@@ -1,0 +1,99 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 10px;
+    padding: 0;
+    background-color: #fafafa;
+}
+
+h1, h2, h3 {
+    color: #333;
+    margin: 15px 0 10px 0;
+}
+
+#catalogue {
+    margin-bottom: 20px;
+}
+
+#catalogue button {
+    margin: 5px 0;
+    padding: 12px;
+    font-size: 16px;
+    cursor: pointer;
+    border: 1px solid #007BFF;
+    border-radius: 8px;
+    background-color: #fff;
+    transition: background-color 0.2s, transform 0.1s;
+    width: 100%;
+    text-align: left;
+}
+
+#catalogue button:hover {
+    background-color: #007BFF;
+    color: #fff;
+    transform: scale(1.02);
+}
+
+#panier {
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #f8f8f8;
+}
+
+#listePanier li {
+    margin: 8px 0;
+}
+
+#listePanier button {
+    margin-left: 5px;
+    padding: 5px 8px;
+    font-size: 13px;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+}
+
+#listePanier button:hover {
+    opacity: 0.8;
+}
+
+#genererCommande, #copierCommande {
+    margin: 15px 5px 0 0;
+    padding: 12px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    background-color: #28a745;
+    color: #fff;
+    transition: background-color 0.2s;
+}
+
+#genererCommande:hover, #copierCommande:hover {
+    background-color: #218838;
+}
+
+#mailOutput {
+    margin-top: 15px;
+    white-space: pre-line;
+    background-color: #f0f0f0;
+    padding: 15px;
+    border-radius: 8px;
+    word-wrap: break-word;
+}
+
+/* Responsive mobile */
+@media (max-width: 600px) {
+    h1, h2, h3 {
+        text-align: center;
+    }
+
+    #catalogue button {
+        font-size: 18px;
+    }
+
+    #genererCommande, #copierCommande {
+        width: 100%;
+        margin: 5px 0;
+    }
+}

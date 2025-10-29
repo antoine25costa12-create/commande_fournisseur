@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Commande Fournisseur</title>
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+  <header>
+    <h1>Commande fournisseur</h1>
+    <button id="btn-panier">Voir le panier (<span id="panier-count">0</span>)</button>
+  </header>
+
+  <main>
+    <section id="catalogue">
+      <!-- produits injectés par JS -->
+    </section>
+  </main>
+
+  <!-- Modal panier simple -->
+  <div id="modal" class="hidden">
+    <div class="modal-content">
+      <h2>Panier</h2>
+      <ul id="liste-panier"></ul>
+      <div class="actions">
+        <button id="btn-clear">Vider</button>
+        <button id="btn-send">Générer e-mail</button>
+        <button id="btn-close">Fermer</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
