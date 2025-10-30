@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Commande Fournisseur</title>
+
+    <!-- Feuille de style -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}?v=5">
+
+    <!-- Fichiers PWA -->
+    <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+    <meta name="theme-color" content="#28a745">
+
+    <meta name="description" content="Appli de commande fournisseur simplifiée">
+</head>
+<body>
+    <a href="/" class="retour-btn">🏠 Retour menu principal</a>
+
+    <h1>Catalogue de produits</h1>
+
+    <div id="catalogue">
+        {% for cat, items in categories.items() %}
+            <h3>{{ cat }}</h3>
+            {% for produit in items %}
+                <button onclick="ajouterAuPanier({{ produit.id }}, '{{ produit.nom }}')">
+                    {{ produit.nom }}
+                </button>
+            {% endfor %}
+        {% endfor %}
+    </div>
+
+    <h2>Panier</h2>
+    <div id="panier">
+        <ul id="listePanier"></ul>
+    </div>
+
+    <div id="actions">
+        <button id="genererCommande" style="display:none;">Générer la commande</button>
+        <button id="copierCommande" style="display:none;">Copier le mail</button>
+    </div>
+
+    <div id="mailOutput"></div>
+
+    <!-- Script principal -->
+    <script src="{{ url_for('static', filename='js/app.js') }}?v=5"></script>
+
+    <!-- Enregistrement du Service Worker (PWA) -->
+    <script>
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker
+          .register('{{ url_for("static", filename="service-worker.js") }}')
+          .then(reg => console.log('✅ Service Worker enregistré', reg))
+          .catch(err => console.error('❌ Erreur Service Worker', err));
+      }
+    </script>
+</body>
+</html>

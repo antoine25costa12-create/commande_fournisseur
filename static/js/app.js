@@ -53,7 +53,7 @@ document.addEventListener("DOMContentLoaded", () => {
   console.log("app.js chargé");
   document.getElementById("genererCommande").addEventListener("click", () => {
     let mail = "Hello, notre commande semaine pro\n\n";
-    panier.forEach(item => { mail += `-${item.qte} ${item.nom}\n`; });
+    panier.forEach(item => { mail += `-${item.qte} x ${item.nom}\n`; });
     document.getElementById("mailOutput").textContent = mail;
   });
 

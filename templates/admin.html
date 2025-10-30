@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administration</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <a href="/" class="retour-btn">🏠 Retour menu principal</a>
+
+  <div class="admin-container">
+    <h1>Interface d’administration</h1>
+
+    <h2>Produits existants</h2>
+    <ul id="listeProduits"></ul>
+
+    <h2>Ajouter un produit</h2>
+    <input id="nomProduit" type="text" placeholder="Nom du produit">
+    <input id="catProduit" type="text" placeholder="Catégorie">
+    <button onclick="ajouterProduit()">Ajouter</button>
+  </div>
+
+  <script>
+    async function chargerProduits() {
+      const res = await fetch('/api/produits');
+      const data = await res.json();
+      const ul = document.getElementById('listeProduits');
+      ul.innerHTML = '';
+      data.forEach(p => {
+        const li = document.createElement('li');
+        li.innerHTML = `${p.nom} (${p.categorie}) 
+          <button onclick="supprimerProduit(${p.id})">Supprimer</button>`;
+        ul.appendChild(li);
+      });
+    }
+
+    async function ajouterProduit() {
+      const nom = document.getElementById('nomProduit').value.trim();
+      const categorie = document.getElementById('catProduit').value.trim();
+      if (!nom || !categorie) return alert("Remplis tous les champs !");
+      await fetch('/api/produits', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ nom, categorie })
+      });
+      document.getElementById('nomProduit').value = '';
+      document.getElementById('catProduit').value = '';
+      chargerProduits();
+    }
+
+    async function supprimerProduit(id) {
+      await fetch(`/api/produits/${id}`, { method: 'DELETE' });
+      chargerProduits();
+    }
+
+    chargerProduits();
+  </script>
+</body>
+</html>

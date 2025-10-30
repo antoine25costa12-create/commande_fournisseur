@@ -1,56 +1,51 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Commande Fournisseur</title>
-
-    <!-- Feuille de style -->
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}?v=5">
-
-    <!-- Fichiers PWA -->
-    <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
-    <meta name="theme-color" content="#28a745">
-
-    <meta name="description" content="Appli de commande fournisseur simplifiée">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accueil - Commande Fournisseur</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(145deg, #f0f4ff, #e5eaff);
+      font-family: Arial, sans-serif;
+    }
+    h1 {
+      margin-bottom: 40px;
+      color: #333;
+    }
+    .menu {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .menu a {
+      text-decoration: none;
+      background: #007bff;
+      color: white;
+      padding: 15px 30px;
+      border-radius: 12px;
+      font-size: 18px;
+      text-align: center;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+      transition: 0.2s;
+    }
+    .menu a:hover {
+      background: #0056b3;
+      transform: scale(1.05);
+    }
+  </style>
 </head>
 <body>
-    <h1>Catalogue de produits</h1>
-
-    <div id="catalogue">
-        {% for cat, items in categories.items() %}
-            <h3>{{ cat }}</h3>
-            {% for produit in items %}
-                <button onclick="ajouterAuPanier({{ produit.id }}, '{{ produit.nom }}')">
-                    {{ produit.nom }}
-                </button>
-            {% endfor %}
-        {% endfor %}
-    </div>
-
-    <h2>Panier</h2>
-    <div id="panier">
-        <ul id="listePanier"></ul>
-    </div>
-
-    <div id="actions">
-        <button id="genererCommande" style="display:none;">Générer la commande</button>
-        <button id="copierCommande" style="display:none;">Copier le mail</button>
-    </div>
-
-    <div id="mailOutput"></div>
-
-    <!-- Script principal -->
-    <script src="{{ url_for('static', filename='js/app.js') }}?v=5"></script>
-
-    <!-- Enregistrement du Service Worker (PWA) -->
-    <script>
-      if ('serviceWorker' in navigator) {
-        navigator.serviceWorker
-          .register('{{ url_for("static", filename="service-worker.js") }}')
-          .then(reg => console.log('✅ Service Worker enregistré', reg))
-          .catch(err => console.error('❌ Erreur Service Worker', err));
-      }
-    </script>
+  <h1>Menu principal</h1>
+  <div class="menu">
+    <a href="/commande">🛒 Commande ODS</a>
+    <a href="/admin">⚙️ Administration</a>
+  </div>
 </body>
 </html>

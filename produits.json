@@ -1,10 +1,64 @@
 [
-    {"id":1,"nom":"3kg Mozza di bufala 125g","prix":3.5,"categorie":"Fromage"},
-    {"id":2,"nom":"3kg Fior di latte julienne","prix":4.0,"categorie":"Fromage"},
-    {"id":3,"nom":"Provola fumée","prix":2.8,"categorie":"Fromage"},
-    {"id":4,"nom":"Jambon blanc","prix":1.5,"categorie":"Charcuterie"},
-    {"id":5,"nom":"Mortadelle","prix":2.0,"categorie":"Charcuterie"},
-    {"id":6,"nom":"Speck","prix":2.2,"categorie":"Charcuterie"},
-    {"id":7,"nom":"Spianata","prix":3.0,"categorie":"Charcuterie"}
+  {
+    "id": 1,
+    "nom": "3kg Mozza di bufala 125g",
+    "prix": 3.5,
+    "categorie": "Fromage"
+  },
+  {
+    "id": 2,
+    "nom": "3kg Fior di latte julienne",
+    "prix": 4.0,
+    "categorie": "Fromage"
+  },
+  {
+    "id": 3,
+    "nom": "Provola fumée",
+    "prix": 2.8,
+    "categorie": "Fromage"
+  },
+  {
+    "id": 4,
+    "nom": "Jambon blanc",
+    "prix": 1.5,
+    "categorie": "Charcuterie"
+  },
+  {
+    "id": 5,
+    "nom": "Mortadelle",
+    "prix": 2.0,
+    "categorie": "Charcuterie"
+  },
+  {
+    "id": 6,
+    "nom": "Speck",
+    "prix": 2.2,
+    "categorie": "Charcuterie"
+  },
+  {
+    "id": 7,
+    "nom": "Spianata",
+    "prix": 3.0,
+    "categorie": "Charcuterie"
+  },
+  {
+    "id": 8,
+    "nom": "Straciatella",
+    "categorie": "Fromage"
+  },
+  {
+    "id": 9,
+    "nom": "Bomba Pugliese",
+    "categorie": "Epicerie"
+  },
+  {
+    "id": 10,
+    "nom": "Tomates Pelées",
+    "categorie": "Epicerie"
+  },
+  {
+    "id": 11,
+    "nom": "Gorgonzola",
+    "categorie": "Fromage"
+  }
 ]
-

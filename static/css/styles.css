@@ -97,3 +97,45 @@ h1, h2, h3 {
         margin: 5px 0;
     }
 }
+.admin-container {
+  max-width: 600px;
+  margin: 30px auto;
+  padding: 20px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.admin-container input {
+  padding: 8px;
+  margin: 5px;
+}
+
+.admin-container button {
+  background-color: #28a745;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.retour-btn {
+  display: inline-block;
+  text-decoration: none;
+  background: #007bff;
+  color: white;
+  padding: 12px 30px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  transition: all 0.2s ease-in-out;
+  position: relative;
+  top: 10px;
+  left: 10px;
+}
+
+.retour-btn:hover {
+  background: #0056b3;
+  transform: scale(1.05);
+}
